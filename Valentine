@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For Aarya 💖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>
+        Aarya Chourasia 💕<br>
+        will you be mine?
+    </h1>
+
+    <p class="from">— Ratndeep Awadhiya</p>
+
+    <div class="buttons">
+        <button class="yes-button">Yes 😍</button>
+        <button class="no-button">No 🙈</button>
+    </div>
+</div>
+
+<div class="hearts"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+.from {
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: #666;
+    font-style: italic;
+}
+let messageIndex = 0;
+
+const messages = [
+    "Are you sure? 😏",
+    "Haha no escape 😜",
+    "Try again 🙃",
+    "Just say yes 💖",
+    "My heart says yes 😍"
+];
+
+const noButton = document.querySelector('.no-button');
+const yesButton = document.querySelector('.yes-button');
+const heartsContainer = document.querySelector('.hearts');
+const music = document.getElementById('bgMusic');
+
+// Some browsers block autoplay – play on first click
+document.body.addEventListener('click', () => {
+    music.play();
+}, { once: true });
+
+noButton.addEventListener('mouseover', moveNoButton);
+noButton.addEventListener('click', changeNoText);
+yesButton.addEventListener('click', goToYesPage);
+
+function moveNoButton() {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+    noButton.style.left = `${x}px`;
+    noButton.style.top = `${y}px`;
+}
+
+function changeNoText() {
+    noButton.textContent = messages[messageIndex];
+    messageIndex = (messageIndex + 1) % messages.length;
+}
+
+function goToYesPage() {
+    window.location.href = "yes_page.html";
+}
+
+// Hearts animation
+setInterval(() => {
+    const heart = document.createElement('span');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>She Said Yes 💖</title>
+    <style>
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #a1ffce, #faffd1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        h1 {
+            font-size: 48px;
+            color: #333;
+        }
+        p {
+            font-size: 22px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Aarya 💖</h1>
+        <p>You just made Ratndeep the happiest ❤️</p>
+    </div>
+</body>
+</html>
